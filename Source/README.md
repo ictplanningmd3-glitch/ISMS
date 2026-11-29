@@ -1,1 +1,1 @@
-Development source for offline v20. Run npm ci, npm run build, npm test. Browser validation: tests/browser-v20.py. No build is required to use the root HTML files.
+Development source for offline v21. Run npm ci, npm run build, npm test. Browser validation: tests/browser-v21-excel.py (requires Playwright, Chromium and openpyxl). No build is required to use the root HTML files.

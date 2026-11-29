@@ -1,6 +1,6 @@
 /* Pure report model. Reads audit rows only; never reads or writes storage. */
 var V20Audit=(()=>{
- const fields=[['reason','دلیل / مبنای کاربرد'],['documents','شواهد و مستندات ممیزی'],['observations','مشاهدات و نتیجه بررسی'],['action','اقدامات پیشنهادی'],['owner','مسئول پیگیری'],['due','مهلت اقدام'],['correctiveAction','اقدام اصلاحی ممیزی قبلی'],['previousCompliance','وضعیت انطباق ممیزی قبلی']];
+ const fields=[['reason','دلیل / مبنای کاربرد'],['documents','شواهد و مستندات ممیزی'],['observations','مشاهدات و نتیجه بررسی'],['action','اقدامات پیشنهادی'],['owner','مسئول پیگیری'],['due','تاریخ ممیزی'],['correctiveAction','اقدام اصلاحی ممیزی قبلی'],['previousCompliance','وضعیت انطباق ممیزی قبلی']];
  const colors=['4FAE66','E87945','C83E50','D6A13D','3C91CF','168B78','94A3B8'];
  function filled(v){if(v===null||v===undefined)return false;if(typeof v==='string'){const s=v.replace(/\u200c/g,' ').trim().replace(/\s+/g,' ').toLowerCase();return !!s&&!['ثبت نشده','ارزیابی نشده','انتخاب نشده','اظهارنظر نشده','اعلام نشده','not recorded','not set','unrecorded','—','-'].includes(s);}return typeof v==='number'?Number.isFinite(v):typeof v==='boolean';}
  const status=a=>Number.isInteger(a?.compliance)&&a.compliance>=0&&a.compliance<6?a.compliance:null;

@@ -8,7 +8,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from xml.etree import ElementTree as ET
 import argparse,json,os,copy
 
-ap=argparse.ArgumentParser();ap.add_argument('--url',default='http://127.0.0.1:8791/Didban_Amniat_Offline.html');ap.add_argument('--artifacts',default='/workspace/isms-build/v21/validation');args=ap.parse_args();out=Path(args.artifacts);out.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--version',default='21');ap.add_argument('--url',default='http://127.0.0.1:8791/Didban_Amniat_Offline.html');ap.add_argument('--artifacts',default='/workspace/isms-build/v21/validation');args=ap.parse_args();out=Path(args.artifacts);out.mkdir(parents=True,exist_ok=True)
 ids=['4.1','4.2','A.5.1','A.5.2','A.5.3','A.5.4','A.5.5','A.5.6']
 audit={code:{'id':code,'status':i%5,'compliance':i if i<6 else None,'applicable':i!=6,'reason':'خارج از دامنه' if i==6 else 'مبنای کاربرد','documents':'شاهد '+code+'\nخط دوم & <سند> _x0041_','observations':'مشاهده اولیه','action':'اقدام پیشنهادی','owner':'مسئول اولیه','due':'2026-11-27','reviewer':'ممیز '+code,'correctiveAction':'اقدام قبلی','previousCompliance':str(i%6),'updated':'2026-11-27T08:00:00Z'} for i,code in enumerate(ids)}
 meta={'organization':'سازمان آزمون','auditType':'ممیزی داخلی','auditor':'ممیز اصلی','reportNumber':'AUDIT-21','date':'2026-11-27','participants':[{'name':'حاضر محفوظ','role':'مدیر','opening':'بله','closing':'بله'}]}
@@ -16,7 +16,7 @@ other={'didban-isms-improvements-v1':[],'didban-risk-independent-v1':{'context':
 
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.environ.get('DIDBAN_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage']);ctx=b.new_context(viewport={'width':1536,'height':1050},accept_downloads=True);page=ctx.new_page();page.set_default_timeout(10000);errors=[];external=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:external.append(r.url) if not r.url.startswith((args.url.rsplit('/',1)[0],'blob:','data:','file:')) else None);page.goto(args.url)
- assert page.locator('meta[name=didban-version]').get_attribute('content')=='21'
+ assert page.locator('meta[name=didban-version]').get_attribute('content')==args.version
  page.evaluate("seed=>{const key='didban-security-workspaces-v1:default',r=JSON.parse(localStorage.getItem(key));r.projects.push({id:'other-project',title:'پروژه دیگر',organization:'سازمان دیگر',created:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(r));for(const[k,v]of Object.entries(seed))localStorage.setItem('didban-project:default:'+r.activeId+':'+k,JSON.stringify(v));localStorage.setItem('didban-project:default:other-project:didban-isms-offline-v1','OTHER_PROJECT_UNCHANGED')}",{**other,'didban-isms-offline-v1':audit,'didban-report-meta':meta});page.reload()
  def raw(k):return page.evaluate("k=>{const r=JSON.parse(localStorage.getItem('didban-security-workspaces-v1:default'));return localStorage.getItem('didban-project:default:'+r.activeId+':'+k)}",k)
  def snapshot():return page.evaluate('()=>Object.fromEntries(Object.entries(localStorage))')

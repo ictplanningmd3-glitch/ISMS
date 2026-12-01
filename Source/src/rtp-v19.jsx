@@ -1,5 +1,5 @@
 /* Card-first RTP register and a portfolio dashboard; storage remains independent. */
-const V19RtpStates={none:{label:'اقدامی نشده',color:'#C83E50'},planned:{label:'برنامه‌ریزی شده',color:'#E87945'},paused:{label:'متوقف شده',color:'#D6A13D'},active:{label:'در حال اجرا',color:'#3C91CF'},effective:{label:'تکمیل و اثربخشی تأیید شده',color:'#4FAE66'}};
+const V19RtpStates={none:{label:'اقدامی نشده',color:'var(--rtp-none,#C83E50)'},planned:{label:'برنامه‌ریزی شده',color:'var(--rtp-planned,#E87945)'},paused:{label:'متوقف شده',color:'var(--rtp-paused,#D6A13D)'},active:{label:'در حال اجرا',color:'var(--rtp-active,#3C91CF)'},effective:{label:'تکمیل و اثربخشی تأیید شده',color:'var(--rtp-effective,#4FAE66)'}};
 const V19RtpStateOrder=['none','planned','paused','active','effective'];
 const V19RtpHealthOptions={completed:p=>Number(p.progress)===100,blocked:p=>p.status==='paused'};
 function V19RtpStatus({project}){const status=V19RtpStates[project.status]||V19RtpStates.none;return <span className="v19-rtp-status" style={{'--v19-rtp-color':status.color}}><i/>{status.label}</span>;}

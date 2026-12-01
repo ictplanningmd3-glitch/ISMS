@@ -1,6 +1,6 @@
 /* Actual corrective-project records, shown together without replacing audit tracking. */
-const V19PortfolioHealthColors={completed:'#3B82F6',ontrack:'#15986C',atrisk:'#D69A22',delayed:'#D44658',unknown:'#94A3B8'};
-const V19PortfolioGroupColors={A:'#16A56E',B:'#3B82F6',C:'#8B5CF6'};
+const V19PortfolioHealthColors={completed:'var(--portfolio-completed,#3B82F6)',ontrack:'var(--portfolio-ontrack,#15986C)',atrisk:'var(--portfolio-atrisk,#D69A22)',delayed:'var(--portfolio-delayed,#D44658)',unknown:'var(--portfolio-unknown,#94A3B8)'};
+const V19PortfolioGroupColors={A:'var(--portfolio-group-a,#16A56E)',B:'var(--portfolio-group-b,#3B82F6)',C:'var(--portfolio-group-c,#8B5CF6)'};
 const V19PortfolioNum=value=>Number(value).toLocaleString('fa-IR',{maximumFractionDigits:1});
 const V19PortfolioDate=value=>V19Portfolio.isDate(value)?V8DateD.format(value):'ثبت نشده';
 

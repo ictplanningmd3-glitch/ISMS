@@ -78,5 +78,5 @@ for i,code in enumerate(audit_ids):
  fills=rows[0].cells[5]._tc.findall('.//w:shd',W);assert any(fill.get('{'+W['w']+'}fill')==colors[i] for fill in fills),(code,colors[i])
 text='\n'.join(p.text for p in doc.paragraphs)+'\n'+'\n'.join(c.text for t in doc.tables for r in t.rows for c in r.cells)
 for secret in ['CORRECTIVE_PRIVATE_PROJECT','RTP_PRIVATE_DATA','RISK_PRIVATE_SCOPE','BCMS_PRIVATE_SCENARIO','ضمائم — اقدامات بهبود']:assert secret not in text,secret
-wb=load_workbook(out/'audit.xlsx');assert wb.sheetnames==['اطلاعات گزارش','ممیزی استاندارد','خلاصه وضعیت']+(['__Didban_Audit'] if args.version=='21' else []);assert wb['ممیزی استاندارد'].max_row==124
+wb=load_workbook(out/'audit.xlsx');assert wb.sheetnames==['اطلاعات گزارش','ممیزی استاندارد','خلاصه وضعیت']+(['__Didban_Audit'] if int(args.version)>=21 else []);assert wb['ممیزی استاندارد'].max_row==124
 print('PASS actual DOCX/XLSX: all 123 audit items, populated fields only, six native status colors, no unrelated-module appendices',flush=True)
